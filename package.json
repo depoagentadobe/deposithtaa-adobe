@@ -1,12 +1,8 @@
 {
-  "name": "zoom-lure",
-  "version": "1.0.0",
-  "main": "server.js",
-  "dependencies": {
-    "express": "^4.18.2",
-    "uuid": "^9.0.0"
-  },
-  "scripts": {
-    "start": "node server.js"
-  }
+    "name": "zoom-payload-server",
+    "description": "Zoom Lure Payload Server",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    }
 }
